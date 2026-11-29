@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <meta charset="utf-8"/>
+  <link href="/static/css/style.css" rel="stylesheet"/>
+  <title>
+   Matrix
+  </title>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <link href="/static/css/layout.css" rel="stylesheet"/>
+ <link rel="stylesheet" href="/static/css/navigation.css"></head>
+ <body class="quiz-board-page">{% include 'shared/navigation.html' %}{% for message in get_flashed_messages() %}<p role="status" style="position:fixed;top:0;left:0;right:0;z-index:100;background:#1f7b64;padding:12px;text-align:center">{{ message }}</p>{% endfor %}
+  <div class="board-header">
+   <img class="logo" src="/static/images/logo.png"/>
+   <h1>
+    Candy Quest Jeopardy
+   </h1>
+   <p>
+    Game {{ active_game.game_number }} | {{ played_count }}/{{ total_count }} Felder
+   </p>
+  </div>
+  <div class="board">
+   <div class="head">
+    Süßigkeit / Slot
+   </div>
+   {% for topic in topics %}
+   <div class="head">
+    {{ topic }}
+   </div>
+   {% endfor %}{% for row in board %}
+   <div class="slot">
+    <img class="product-img {{ row.slot_info.img_class }}" src="{{ row.slot_info.image }}"/>
+    <div class="slot-title">
+     Slot {{ row.slot_info.slot }}
+    </div>
+    <div class="slot-candy">
+     {{ row.slot_info.candy }}
+    </div>
+    <span class="stock-pill {% if row.slot_info.stock.remaining == 0 %}empty{% endif %}">
+     Bestand {{ row.slot_info.stock.remaining }}/{{ row.slot_info.capacity }}
+    </span>
+   </div>
+   {% for q in row.questions %}{% if q.missing %}<div class="cell candy-cell">Keine aktive Frage</div>{% elif q.played %}
+   <div class="cell candy-cell played-candy">
+    <img class="candy-cell-img {{ row.slot_info.img_class }}" src="{{ row.slot_info.image }}"/>
+    <div class="status-mark {% if q.success %}status-ok{% else %}status-fail{% endif %}">
+     {% if q.success %}✓{% else %}×{% endif %}
+    </div>
+    <div class="candy-cell-points">
+     {{ q.difficulty }}
+    </div>
+   </div>
+   {% else %}
+   <a class="cell candy-cell" href="/question/{{ q.id }}">
+    <img class="candy-cell-img {{ row.slot_info.img_class }}" src="{{ row.slot_info.image }}"/>
+    <div class="candy-cell-points">
+     {{ q.difficulty }}
+    </div>
+   </a>
+   {% endif %}{% endfor %}{% endfor %}
+  </div>
+  <nav class="board-footer">
+   <a class="btn" href="/">
+    Start
+   </a>
+   {% if nav_admin %}<a class="btn btn-alt" href="/dashboard">
+    Dashboard
+   </a>{% endif %}
+   <a class="btn btn-danger" href="/reset">
+    Game abschließen
+   </a>
+  </nav>
+ </body>
+</html>

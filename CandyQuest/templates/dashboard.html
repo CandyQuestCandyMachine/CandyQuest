@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="de">
+ <head>
+  <meta charset="utf-8">
+  <meta content="5" http-equiv="refresh">
+  <link href="/static/css/style.css" rel="stylesheet"/>
+  <title>
+   Live MES Dashboard
+  </title>
+ <link rel="stylesheet" href="/static/css/navigation.css"></head>
+ <body class="mes-shell">{% include 'shared/navigation.html' %}
+  <div class="mes-top-menu">
+   <span>
+    Übersicht
+   </span>
+   <span>
+    Systemstatus
+   </span>
+   <span>
+    Quizbetrieb
+   </span>
+   <span>
+    Runden
+   </span>
+   <span>
+    Ergebnisqualität
+   </span>
+   <span>
+    Dashboard
+   </span>
+   <span>
+    Statistik
+   </span>
+   <span>
+    Live alle 5s
+   </span>
+  </div>
+  <div class="mes-panel">
+   <div class="mes-titlebar">
+    <div class="mes-title-left">
+     <img class="mes-title-logo" src="/static/images/logo.png"/>
+     <div>
+      <h1>
+       Candy Quest – Live-Dashboard
+      </h1>
+      <p>
+       Aktiv: Game {{ active_game.game_number }} | Live-Refresh alle 5 Sekunden
+      </p>
+     </div>
+    </div>
+    <div>
+     <a class="btn" href="/board">
+      Matrix
+     </a>
+     <a class="btn btn-danger" href="/reset">
+      Game abschließen
+     </a>
+    </div>
+   </div>
+   <div class="tabs">
+    {% if nav_admin %}<a class="tab {% if selected_game=='all' %}active{% endif %}" href="/dashboard?game=all">
+     Overall
+    </a>{% endif %}
+    {% for game in games %}
+    {% if nav_admin %}<a class="tab {% if selected_game==game.id|string %}active{% endif %}" href="/dashboard?game={{ game.id }}">
+     Game {{ game.game_number }}{% if game.active %} aktiv{% endif %}
+    </a>{% endif %}
+    {% endfor %}
+   </div>
+   <div class="mes-grid-top">
+    {% for card in line_cards %}
+    <div class="line-card">
+     <div class="line-header {{ card.style }}">
+      <span>
+       {{ card.title }}
+      </span>
+      <span>
+       {{ card.state }}
+      </span>
+     </div>
+     <div class="line-body">
+      <div class="donut" style="--value:{{ card.rate }};--color:{% if card.style=='green' %}#47b892{% elif card.style=='pink' %}#c22ca7{% elif card.style=='blue' %}#2386be{% else %}#e84444{% endif %}">
+       <span>
+        {{ card.rate }}%
+       </span>
+      </div>
+      <div class="line-metrics">
+       <b>
+        {{ card.main }}
+       </b>
+       {{ card.sub }}
+       <div class="mes-bar">
+        <div class="mes-bar-fill {{ card.style }}" style="width:{{ card.rate }}%">
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    {% endfor %}
+   </div>
+   <div class="mes-layout">
+    <div>
+     <div class="mes-card">
+      <div class="mes-card-header">
+       Live-Kennzahlen
+      </div>
+      <p style="margin:12px 18px;color:#cfd3df">MQTT bestätigt die Annahme durch den Broker. Eine physische Produktausgabe wird ohne Sensor nicht automatisch nachgewiesen.</p>
+      <div class="mes-card-body">
+       <div class="mes-kpi-grid">
+        <div class="mes-kpi">
+         <h2>
+          {{ total_attempts }}
+         </h2>
+         <p>
+          Versuche
+         </p>
+        </div>
+        <div class="mes-kpi">
+         <h2>
+          {{ success_rate }}%
+         </h2>
+         <p>
+          Erfolgsquote
+         </p>
+        </div>
+        <div class="mes-kpi">
+         <h2>
+          {{ mqtt_ack }}
+         </h2>
+         <p>
+          MQTT-Aufträge
+         </p>
+        </div>
+        <div class="mes-kpi">
+         <h2>
+          {{ total_success }}
+         </h2>
+         <p>
+          Richtige Antworten
+         </p>
+        </div>
+       </div>
+       <div class="mes-kpi-grid" style="margin-top:12px">
+        <div class="mes-kpi">
+         <h2>
+          {{ top_slot.candy }}
+         </h2>
+         <p>
+          Top-Slot nach richtigen Antworten: {{ top_slot.count }}
+         </p>
+        </div>
+        <div class="mes-kpi">
+         <h2>
+          {{ best_topic.label }}
+         </h2>
+         <p>
+          Beste Kategorie: {{ best_topic.success_rate }}%
+         </p>
+        </div>
+        <div class="mes-kpi">
+         <h2>
+          {{ weak_topic.label }}
+         </h2>
+         <p>
+          Schwächste Kategorie: {{ weak_topic.success_rate }}%
+         </p>
+        </div>
+        <div class="mes-kpi">
+         <h2>
+          {{ played_count }}/{{ total_count }}
+         </h2>
+         <p>
+          Matrix-Fortschritt
+         </p>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="mes-card">
+      <div class="mes-card-header">
+       Rechnerischer Bestand pro Slot
+      </div>
+      <div class="mes-card-body">
+       {% for s in stock_cards %}
+       <div class="mes-bar-row">
+        <div>
+         Slot {{ s.slot }}
+         <br/>
+         <small>
+          {{ s.candy }}
+         </small>
+        </div>
+        <div class="mes-bar">
+         <div class="mes-bar-fill {% if s.remaining == 0 %}red{% else %}green{% endif %}" style="width:{{ s.percent }}%">
+         </div>
+        </div>
+        <div>
+         {{ s.remaining }}/{{ s.capacity }}
+        </div>
+       </div>
+       {% endfor %}
+      </div>
+     </div>
+     <div class="mes-card">
+      <div class="mes-card-header">
+       Erfolgsquote nach Schwierigkeit
+      </div>
+      <div class="mes-card-body">
+       {% for i in difficulty_chart %}
+       <div class="mes-bar-row">
+        <div>
+         {{ i.label }}
+        </div>
+        <div class="mes-bar">
+         <div class="mes-bar-fill green" style="width:{{ i.success_rate }}%">
+         </div>
+        </div>
+        <div>
+         {{ i.success_rate }}%
+        </div>
+       </div>
+       {% endfor %}
+      </div>
+     </div>
+     <div class="mes-card">
+      <div class="mes-card-header">
+       Versuche nach Themenfeld
+      </div>
+      <div class="mes-card-body">
+       {% for i in topic_chart %}
+       <div class="mes-bar-row">
+        <div>
+         {{ i.label }}
+        </div>
+        <div class="mes-bar">
+         <div class="mes-bar-fill" style="width:{{ i.bar }}%">
+         </div>
+        </div>
+        <div>
+         {{ i.count }}
+        </div>
+       </div>
+       {% endfor %}
+      </div>
+     </div>
+    </div>
+    <div>
+     <div class="mes-card">
+      <div class="mes-card-header red">
+       Ausgabeaufträge nach Slot
+      </div>
+      <div class="mes-card-body">
+       {% for i in slot_chart %}
+       <div class="mes-bar-row">
+        <div>
+         Slot {{ i.slot }}
+         <br/>
+         <small>
+          {{ i.candy }}
+         </small>
+        </div>
+        <div class="mes-bar">
+         <div class="mes-bar-fill orange" style="width:{{ i.bar }}%">
+         </div>
+        </div>
+        <div>
+         {{ i.count }}
+        </div>
+       </div>
+       {% endfor %}
+      </div>
+     </div>
+     <div class="mes-card">
+      <div class="mes-card-header orange">
+       Games / Runden
+      </div>
+      <div class="mes-card-body">
+       <table class="mes-table">
+        <tr>
+         <th>
+          Game
+         </th>
+         <th>
+          Status
+         </th>
+         <th>
+          Versuche
+         </th>
+         <th>
+          Quote
+         </th>
+        </tr>
+        {% for game in games %}
+        <tr>
+         <td>
+          Game {{ game.game_number }}
+         </td>
+         <td>
+          {% if game.active %}aktiv{% else %}archiviert{% endif %}
+         </td>
+         <td>
+          {{ game.attempts }}
+         </td>
+         <td>
+          {{ game.success_rate }}%
+         </td>
+        </tr>
+        {% endfor %}
+       </table>
+      </div>
+     </div>
+     <div class="mes-card">
+      <div class="mes-card-header purple">
+       Letzte Ergebnisse
+      </div>
+      <div class="mes-card-body">
+       <table class="mes-table">
+        <tr>
+         <th>
+          Game
+         </th>
+         <th>
+          Thema
+         </th>
+         <th>
+          Status
+         </th>
+         <th>
+          Slot
+         </th>
+        </tr>
+        {% for row in last_results %}
+        <tr>
+         <td>
+          {{ row[2] }}
+         </td>
+         <td>
+          {{ row[3] }}
+         </td>
+         <td>
+          {% if row[5] %}Richtig{% else %}Falsch{% endif %}
+         </td>
+         <td>
+          {{ row[7] or '-' }}
+         </td>
+        </tr>
+        {% endfor %}
+       </table>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="bottom-nav">
+    <a class="nav-tile" href="/board">
+     <span class="icon">
+      &#127968
+     </span>
+     Matrix
+    </a>
+    <a class="nav-tile" href="/">
+     <span class="icon">
+        &#127968
+     </span>
+     Start
+    </a>
+    {% if nav_admin %}<a class="nav-tile" href="/dashboard?game=all">
+     <span class="icon">
+      &#127968
+     </span>
+     Overall
+    </a>{% endif %}
+    {% if nav_admin %}<a class="nav-tile" href="/dashboard">
+     <span class="icon">
+      &#127968
+     </span>
+     Games
+    </a>{% endif %}
+    <a class="nav-tile" href="/reset">
+     <span class="icon">
+      &#1111
+     </span>
+     Abschluss
+    </a>
+    {% if nav_admin %}<a class="nav-tile" href="/dashboard">
+     <span class="icon">
+      f527
+     </span>
+     MES
+    </a>{% endif %}
+    <a class="nav-tile exit" href="/">
+     <span class="icon">
+      ⏻
+     </span>
+     Zurück
+    </a>
+   </div>
+  </div>
+ </body>
+</html>

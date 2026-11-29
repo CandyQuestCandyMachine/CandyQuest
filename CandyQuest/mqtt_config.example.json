@@ -1,0 +1,9 @@
+{
+  "enabled": false,
+  "host": "127.0.0.1",
+  "port": 1883,
+  "topic": "Order",
+  "username": "",
+  "allowed_slots": [1, 2, 3, 4],
+  "max_age_seconds": 60
+}

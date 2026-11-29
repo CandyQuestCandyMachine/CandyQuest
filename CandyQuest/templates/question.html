@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <meta charset="utf-8"/>
+  <link href="/static/css/style.css" rel="stylesheet"/>
+  <title>
+   Frage
+  </title>
+ <link rel="stylesheet" href="/static/css/navigation.css"></head>
+ <body style="text-align:center;padding:30px">{% include 'shared/navigation.html' %}
+  <img class="logo" src="/static/images/logo.png"/>
+  <h1>
+   {{ question.topic }} - {{ question.difficulty }}
+  </h1>
+  <img class="product-img product-large {{ slot_info.img_class }}" src="{{ slot_info.image }}"/>
+  <p>
+   Bei richtiger Antwort: Slot {{ slot_info.slot }} - {{ slot_info.candy }}
+  </p>
+  <form action="/answer" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+   <input name="question_id" type="hidden" value="{{ question.id }}"/>
+   <h2>
+    {{ question.question }}
+   </h2>
+   {% for a in question.answers %}
+   <label style="display:block;margin:12px">
+    <input name="answer" required="" type="radio" value="{{ a }}"/>
+    {{ a }}
+   </label>
+   {% endfor %}
+   <button>
+    Antwort prüfen
+   </button>
+  <input type="hidden" name="game_id" value="{{ active_game.id }}"></form>
+  <a class="btn btn-alt" href="/board">
+   Zurück
+  </a>
+ </body>
+</html>

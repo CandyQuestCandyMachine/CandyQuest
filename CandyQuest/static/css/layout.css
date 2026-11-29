@@ -1,0 +1,33 @@
+/* Einheitliche Startseite und bildschirmfüllende Quiz-Matrix. */
+.candy-home-page .hero{width:100%;max-width:1500px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px}
+.candy-home-page .home-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:250px;gap:16px}
+.candy-home-page .home-card{display:grid;grid-template-rows:minmax(0,1fr) 24px 44px 36px;gap:4px;min-width:0;padding:16px;overflow:hidden;text-align:center}
+.candy-home-page .home-product-image{display:flex;align-items:center;justify-content:center;min-height:0}
+.candy-home-page .home-product-image img{display:block;width:100%;height:100%;object-fit:contain;max-height:100%;max-width:100%}
+.candy-home-page .home-slot,.candy-home-page .home-product-name,.candy-home-page .home-stock{display:flex;align-items:center;justify-content:center;margin:0;text-align:center}
+.candy-home-page .home-slot{font-size:15px;font-weight:800;white-space:nowrap}
+.candy-home-page .home-product-name{font-size:16px;font-weight:500;line-height:1.2}
+.candy-home-page .stock-pill{margin:0;font-size:14px;white-space:nowrap}
+.quiz-board-page{height:100vh;height:100dvh;min-height:540px;display:grid;grid-template-rows:68px minmax(0,1fr) 52px;gap:8px;padding:8px 16px;margin:0;overflow:auto}
+.quiz-board-page .board-header{display:flex;align-items:center;justify-content:center;gap:14px;text-align:center}
+.quiz-board-page .board-header .logo{width:60px;height:60px}
+.quiz-board-page .board-header h1{font-size:clamp(19px,1.7vw,30px);margin:0}
+.quiz-board-page .board-header p{font-size:13px;margin:0}
+.quiz-board-page .board{width:100%;height:100%;min-width:760px;max-width:none;margin:0;padding:0;grid-template-columns:minmax(155px,.9fr) repeat(5,minmax(0,1fr));grid-template-rows:34px repeat(6,minmax(0,1fr));gap:7px;overflow:auto}
+.quiz-board-page .head,.quiz-board-page .slot,.quiz-board-page .cell{min-height:0;min-width:0;border-radius:10px;overflow:hidden;padding:5px;text-align:center}
+.quiz-board-page .head{display:flex;align-items:center;justify-content:center;font-size:clamp(12px,1vw,17px)}
+.quiz-board-page .slot{display:grid;grid-template-columns:38% minmax(0,1fr);grid-template-rows:20px minmax(0,1fr) 24px;gap:2px}
+.quiz-board-page .slot .product-img{grid-row:1/4;width:100%;height:100%;max-height:100%;object-fit:contain}
+.quiz-board-page .slot-title{margin:0;font-size:11px}
+.quiz-board-page .slot-candy{min-height:0;font-size:clamp(11px,.9vw,16px);line-height:1.1;justify-content:center}
+.quiz-board-page .stock-pill{margin:0;font-size:10px;padding:2px 5px}
+.quiz-board-page .candy-cell{display:grid;grid-template-rows:minmax(0,1fr) 20px;gap:1px;padding:5px 10px}
+.quiz-board-page .candy-cell-img{width:85%;height:100%;max-height:100%;max-width:85%;object-fit:contain;justify-self:center;min-height:0}
+.quiz-board-page .candy-cell-points{font-size:clamp(12px,1vw,18px);line-height:1;text-align:center}
+.quiz-board-page .status-mark{font-size:clamp(36px,7vh,82px)}
+.quiz-board-page .board-footer{display:flex;align-items:center;justify-content:center;gap:8px}
+.quiz-board-page .board-footer .btn{margin:0;padding:8px 17px;font-size:13px}
+@media(max-width:1100px){.candy-home-page .hero{grid-template-columns:1fr}.candy-home-page .home-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.candy-home-page .home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.candy-home-page .home-grid{grid-template-columns:1fr}}
+@media(max-height:650px){.quiz-board-page{grid-template-rows:52px minmax(0,1fr) 42px}.quiz-board-page .board-header .logo{width:45px;height:45px}}

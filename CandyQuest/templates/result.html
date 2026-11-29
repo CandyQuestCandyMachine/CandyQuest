@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <meta charset="utf-8"/>
+  <link href="/static/css/style.css" rel="stylesheet"/>
+  <title>
+   Ergebnis
+  </title>
+ <link rel="stylesheet" href="/static/css/navigation.css"></head>
+ <body style="text-align:center;padding:30px">{% include 'shared/navigation.html' %}
+  <img class="logo" src="/static/images/logo.png"/>
+  <p>Schwierigkeit: {{ result.difficulty }}</p>
+  <h1>
+   Ergebnis
+  </h1>
+  {% if result.success %}
+  <h2 style="color:#8be33f">
+   Richtig!
+  </h2>
+  <img class="product-img product-large {{ result.img_class }}" src="{{ result.image }}"/>
+  <h2>
+   Slot {{ result.slot }} - {{ result.candy }}
+  </h2>
+  {% else %}
+  <h2 style="color:#ff4f6d">
+   Leider falsch!
+  </h2>
+  <p>
+   Richtig wäre: {{ result.correct_answer }}
+  </p>
+  {% endif %}
+  <a class="btn" href="/board">
+   Zurück zur Matrix
+  </a>
+  {% if nav_admin %}<a class="btn btn-alt" href="/dashboard">
+   Dashboard
+  </a>{% endif %}
+ </body>
+</html>

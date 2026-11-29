@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <meta charset="utf-8"/>
+  <link href="/static/css/style.css" rel="stylesheet"/>
+  <title>
+   Candy Quest
+  </title>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <link href="/static/css/layout.css" rel="stylesheet"/>
+ <link rel="stylesheet" href="/static/css/navigation.css"><link rel="stylesheet" href="/static/css/home-refresh.css"></head>
+ <body class="candy-home-page">{% include 'shared/navigation.html' %}
+  <section class="hero">
+   <div>
+    <img class="hero-logo" src="/static/images/logo.png"/>
+    <h1>
+     Candy Quest
+    </h1>
+    <p>
+     Aktuelles Spiel:
+     <b>
+      Game {{ active_game.game_number }}
+     </b>
+    </p>
+    
+    <a class="btn" href="/board">Zum Spiel</a>
+    {% if nav_admin %}<a class="btn btn-alt" href="/dashboard">
+     MES Dashboard
+    </a>{% endif %}
+   </div>
+   <div class="home-grid">
+    {% for slot_id, slot in slot_config.items() %}
+    <div class="home-card">
+     <div class="home-product-image">
+      <img alt="{{ slot.candy }}" src="{{ slot.image }}"/>
+     </div>
+     <div class="home-slot">
+      Slot {{ slot.slot }}
+     </div>
+     <h2 class="home-product-name">
+      {{ slot.candy }}
+     </h2>
+     <div class="home-stock">
+      <span class="stock-pill {% if stock[slot.slot].remaining == 0 %}empty{% endif %}">
+       Bestand: {{ stock[slot.slot].remaining }}/{{ slot.capacity }}
+      </span>
+     </div>
+    </div>
+    {% endfor %}
+   </div>
+  </section>
+ </body>
+</html>

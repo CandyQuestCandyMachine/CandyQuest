@@ -1,0 +1,16 @@
+<header class="cq-navigation" aria-label="Seitennavigation">
+<a class="cq-brand" href="/">Candy Quest</a>
+<nav class="cq-nav-tiles" aria-label="Hauptmenü">
+<a href="/" class="cq-nav-tile {{ 'is-active' if request.path=='/' else '' }}" {% if request.path=='/' %}aria-current="page"{% endif %}>Start</a>
+<a href="/board" class="cq-nav-tile {{ 'is-active' if request.path=='/board' or request.path.startswith('/question/') or request.path=='/result' else '' }}">Quiz-Matrix</a>
+{% if nav_admin %}
+<a href="/dashboard" class="cq-nav-tile {{ 'is-active' if request.path=='/dashboard' else '' }}">MES Dashboard</a>
+<a href="/admin/questions" class="cq-nav-tile {{ 'is-active' if request.path.startswith('/admin/questions') else '' }}">Fragenverwaltung</a>
+{% if 'admin.drafts' in nav_endpoints %}<a href="/admin/drafts" class="cq-nav-tile {{ 'is-active' if request.path=='/admin/drafts' else '' }}">Entwürfe</a>{% endif %}
+<a href="/reset" class="cq-nav-tile {{ 'is-active' if request.path=='/reset' else '' }}">Game abschließen</a>
+{% endif %}
+</nav>
+<div class="cq-auth">
+{% if nav_admin %}<span class="cq-admin-label">Admin</span><form method="post" action="{{ url_for('admin.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="cq-auth-button">Logout</button></form>
+{% else %}<a class="cq-auth-button" href="{{ url_for('admin.login',next=request.path) }}">Login</a>{% endif %}
+</div></header>
